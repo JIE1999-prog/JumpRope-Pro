@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JumpRope Pro - 跳繩打卡</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap');
+      
+      body {
+        font-family: 'Noto Sans TC', sans-serif;
+        /* Default Sakura Pink Gradient Background */
+        background: linear-gradient(135deg, #fff1f2 0%, #fbcfe8 100%);
+        min-height: 100vh;
+        color: #475569; /* Slate 600 */
+        transition: background 0.5s ease, color 0.5s ease;
+      }
+
+      /* Custom scrollbar for history list */
+      .scrollbar-hide::-webkit-scrollbar {
+          display: none;
+      }
+      .scrollbar-hide {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+      }
+      @keyframes popIn {
+        0% { transform: scale(0.8); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+      .animate-pop-in {
+        animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      }
+      @keyframes clap {
+        0% { transform: scale(1) rotate(0deg); }
+        50% { transform: scale(1.2) rotate(-10deg); }
+        100% { transform: scale(1) rotate(0deg); }
+      }
+      .animate-clap {
+        animation: clap 0.8s ease-in-out infinite;
+      }
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-6px); }
+      }
+      .animate-float {
+        animation: float 3s ease-in-out infinite;
+      }
+      /* Jumping Character Animations */
+      @keyframes jump-bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+      }
+      .animate-char-jump {
+        animation: jump-bounce 0.6s ease-in-out infinite;
+      }
+      @keyframes rope-spin {
+        0% { transform: scaleY(1); z-index: 10; }
+        49% { z-index: 10; }
+        50% { transform: scaleY(-1); z-index: -1; }
+        99% { z-index: -1; }
+        100% { transform: scaleY(1); z-index: 10; }
+      }
+      .animate-rope-spin {
+        animation: rope-spin 0.6s linear infinite;
+        transform-origin: center center;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
